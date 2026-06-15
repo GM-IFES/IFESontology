@@ -27,5 +27,5 @@ This project is licensed under the MIT License:
 
 For questions, collaborations, or ontology contributions:
 
-- **Maintainer:** [Anderson Martins Wojciechowski](andersoncivil3@gmail.com)
+- **Maintainer:** [Anderson Martins Wojciechowski](mailto:anderson.wojciechowski@ufrgs.br)
 - **Institution:** Federal University of Rio Grande do Sul (UFRGS)
