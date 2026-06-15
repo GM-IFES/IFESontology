@@ -16,8 +16,8 @@ The IFES ontology was developed to support building maintenance management, inte
 
 ## Imported Ontologies
 
-- BFO – Basic Formal Ontology: http://purl.obolibrary.org/obo/bfo/2020/bfo-core.owl
-- IAO – Information Artifact Ontology: http://purl.obolibrary.org/obo/iao/2026-03-30/iao.owl
+- **BFO** – Basic Formal Ontology: http://purl.obolibrary.org/obo/bfo/2020/bfo-core.owl
+- **IAO** – Information Artifact Ontology: http://purl.obolibrary.org/obo/iao/2026-03-30/iao.owl
 
 ## License
 
