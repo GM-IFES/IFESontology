@@ -1,0 +1,2177 @@
+@prefix : <http://www.w3.org/2002/07/owl#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix ifes: <http://www.semanticweb.org/2026/5/ifes/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix terms: <http://purl.org/dc/terms/> .
+@prefix protege: <http://protege.stanford.edu/plugins/owl/protege#> .
+@prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#> .
+@base <http://www.w3.org/2002/07/owl#> .
+
+<http://www.semanticweb.org/2026/5/ifes/> rdf:type owl:Ontology ;
+                                           owl:imports <http://purl.obolibrary.org/obo/bfo/2020/bfo-core.owl> ,
+                                                       <http://purl.obolibrary.org/obo/iao/2026-03-30/iao.owl> .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://www.w3.org/2000/01/rdf-schema#subClassOf
+rdfs:subClassOf rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00060
+ifes:IFES_00060 rdf:type owl:ObjectProperty ;
+                owl:inverseOf ifes:IFES_00180 ;
+                obo:IAO_0000115 "A relação de objeto constitui uma propriedade específica do domínio proposta nesta pesquisa para relacionar eventos de falha aos impactos deles decorrentes. Seu desenvolvimento baseou-se na adaptação da relação has output, da Common Core Ontologies (CCO), originalmente empregada para associar processos aos seus resultados. No contexto desta ontologia, a relação foi especializada para representar os impactos operacionais, ambientais e de segurança provocados por anomalias em ativos prediais, explicitando seus efeitos sobre a edificação e seus ocupantes"@pt-br ,
+                                "The object relation constitutes a specific property of the domain proposed in this research to link failure events to their resulting impacts. Its development was based on adapting the has output relation from the Common Core Ontologies (CCO), originally used to associate processes with their outcomes. Within the context of this ontology, the relation was specialized to represent operational, environmental, and safety impacts caused by anomalies in building assets, explicitly detailing their effects on the building and its occupants"@en ;
+                obo:IAO_0000119 "https://www.commoncoreontologies.org/ont00001986" ;
+                rdfs:label "has impact"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00180
+ifes:IFES_00180 rdf:type owl:ObjectProperty ;
+                obo:IAO_0000115 "A relação de objeto isImpactOf constitui a propriedade inversa da relação hasImpact, proposta nesta pesquisa para associar bidirecionalmente as consequências identificadas aos seus respectivos eventos de falha originários. Seu desenvolvimento fundamentou-se na adaptação reversa das relações de resultado da Common Core Ontologies (CCO), sendo aqui classificada como uma propriedade funcional. No contexto desta ontologia, ela assegura o rigor causal e a rastreabilidade do modelo, determinando que cada instância de impacto operacional, ambiental ou de segurança seja vinculada de forma estrita e unívoca à anomalia específica no ativo predial que a desencadeou"@pt-br ;
+                obo:IAO_0000119 "The object property `isImpactOf` is the inverse of the `hasImpact` relationship—proposed in this research to bidirectionally link identified consequences to their respective originating failure events. Its development was based on a reverse adaptation of the outcome relationships found in the Common Core Ontologies (CCO), and it is classified here as a functional property. Within the context of this ontology, it ensures the model's causal rigor and traceability by mandating that every instance of operational, environmental, or safety impact be strictly and uniquely linked to the specific anomaly in the building asset that triggered it"@en ;
+                rdfs:label "is impact of" .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://purl.obolibrary.org/obo/IAO_0000310
+obo:IAO_0000310 rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                  owl:onProperty [ owl:inverseOf obo:IAO_0000136
+                                                 ] ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00020
+                                ] .
+
+
+###  http://purl.obolibrary.org/obo/IAO_0000429
+obo:IAO_0000429 rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00018
+                                ] ;
+                rdfs:comment "Lista de endereços de e-mail nos quais as mensagens de e-mail podem ser recebidas" .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00001
+ifes:IFES_00001 rdf:type owl:Class ;
+                rdfs:subClassOf obo:BFO_0000023 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000197 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00033
+                                ] ;
+                obo:IAO_0000115 "Define todos os atores ou agentes humanos envolvidos em um projeto durante todo o seu ciclo de vida, facilitando o uso de definições de pessoas e organizações na parte de recursos do modelo de objeto"@pt-br ,
+                                "Defines all human actors or agents involved in a project throughout its lifecycle, facilitating the use of person and organization definitions within the resources section of the object model"@en ;
+                obo:IAO_0000119 "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcActor" ;
+                rdfs:label "actor"@en ,
+                           "ator"@pt-br ;
+                skos:example "Inclui nome, endereço, endereços de telecomunicações e funções" .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00002
+ifes:IFES_00002 rdf:type owl:Class ;
+                rdfs:subClassOf obo:BFO_0000019 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000197 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00022
+                                ] ;
+                obo:IAO_0000115 "O estado geral de um produto baseado na avaliação da contribuição de cada critério para esse estado geral, onde os valores atribuídos ao estado avaliado devem ser acordados e documentados por meio de normas locais"@pt-br ,
+                                "The overall state of a product based on the assessment of each criterion's contribution to that overall state, where the values ​​assigned to the assessed state must be agreed upon and documented in accordance with local standards"@en ;
+                obo:IAO_0000119 "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AssessmentCondition" ;
+                rdfs:label "assessment condition"@en ,
+                           "condição de avaliação"@pt-br ;
+                skos:example "Valor medido numa escala de 1 a 10 ou por meio de denominações como Bom, Regular e Ruim" .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00003
+ifes:IFES_00003 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00024 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000051 ;
+                                  owl:someValuesFrom ifes:IFES_00010
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty [ owl:inverseOf obo:IAO_0000136
+                                                 ] ;
+                                  owl:someValuesFrom ifes:IFES_00006
+                                ] ;
+                obo:IAO_0000112 "O edifício corporativo é uma estrutura que oferece abrigo aos funcionários" ;
+                obo:IAO_0000115 "It represents a structure that provides shelter for its occupants or contents and is located at a single site. The building also serves as a basic element in the spatial structure hierarchy of a construction project's components (along with the site, the floor, and the space)"@en ,
+                                "Representa uma estrutura que oferece abrigo aos seus ocupantes ou ao seu conteúdo e que se encontra em um único local. O edifício também serve como elemento básico na hierarquia da estrutura espacial dos componentes de um projeto de construção (juntamente com o terreno, o pavimento e o espaço)"@pt-br ;
+                obo:IAO_0000119 "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuilding" ;
+                rdfs:label "building"@en ,
+                           "edificação"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00004
+ifes:IFES_00004 rdf:type owl:Class ;
+                rdfs:subClassOf obo:IAO_0000178 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00003
+                                ] ;
+                obo:IAO_0000115 "Tipo de obra realizada no imóvel, seja uma construção nova, renovação, remodelação, manutenção, etc"@pt-br ,
+                                "Type of work performed on the property, whether a new construction, renovation, remodeling, maintenance, etc."@en ;
+                obo:IAO_0000119 "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/ConstructionMethod" ;
+                rdfs:label "building construction method"@en ,
+                           "método construtivo"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00005
+ifes:IFES_00005 rdf:type owl:Class ;
+                rdfs:subClassOf obo:IAO_0000300 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00003
+                                ] ;
+                obo:IAO_0000115 "Description of the building where the element is located"@en ,
+                                "Descrição da edificação onde se encontra o elemento"@pt-br ;
+                obo:IAO_0000119 "https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Description" ;
+                rdfs:label "building description"@en ,
+                           "descrição da edificação"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00006
+ifes:IFES_00006 rdf:type owl:Class ;
+                rdfs:subClassOf obo:IAO_0020000 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00003
+                                ] ;
+                obo:IAO_0000115 "Name of a structure that provides shelter to its occupants or contents and is located in a single place"@en ,
+                                "Nome de uma estrutura que oferece abrigo aos seus ocupantes ou ao seu conteúdo e que se encontra em um único local"@pt-br ;
+                obo:IAO_0000119 "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Name" ;
+                rdfs:label "building name"@en ,
+                           "nome da edificação"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00007
+ifes:IFES_00007 rdf:type owl:Class ;
+                rdfs:subClassOf obo:BFO_0000029 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty [ owl:inverseOf obo:IAO_0000136
+                                                 ] ;
+                                  owl:someValuesFrom ifes:IFES_00009
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000171 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00010
+                                ] ;
+                obo:IAO_0000112 "A sala é um volume delimitado fisicamente para atividades de escritório." ;
+                obo:IAO_0000115 "A space represents an area or volume—delimited either physically or theoretically—that serves specific functions within a building."@en ,
+                                "Um espaço representa uma área ou volume delimitado, real ou teoricamente, que proporcionam determinadas funções dentro de um edifício"@pt-br ;
+                obo:IAO_0000119 "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace" ;
+                rdfs:label "building space"@en ,
+                           "espaço da edificação"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00008
+ifes:IFES_00008 rdf:type owl:Class ;
+                rdfs:subClassOf obo:IAO_0000300 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00007
+                                ] ;
+                obo:IAO_0000115 "Description of the space where the element is located"@en ,
+                                "Descrição do espaço onde se encontra o elemento"@pt-br ;
+                obo:IAO_0000119 "https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Description" ;
+                rdfs:label "building space description"@en ,
+                           "descrição do espaço da edificação"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00009
+ifes:IFES_00009 rdf:type owl:Class ;
+                rdfs:subClassOf obo:IAO_0020000 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00007
+                                ] ;
+                obo:IAO_0000115 "Name of the space that represents a real or theoretically bounded area or volume"@en ,
+                                "Nome do espaço que representa uma área ou volume delimitado, real ou teoricamente"@pt-br ;
+                obo:IAO_0000119 "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Name" ;
+                rdfs:label "building space name"@en ,
+                           "nome do espaço da edificação"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00010
+ifes:IFES_00010 rdf:type owl:Class ;
+                rdfs:subClassOf obo:BFO_0000024 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000050 ;
+                                  owl:someValuesFrom ifes:IFES_00003
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000124 ;
+                                  owl:someValuesFrom ifes:IFES_00007
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty [ owl:inverseOf obo:IAO_0000136
+                                                 ] ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00012
+                                ] ;
+                obo:IAO_0000112 "O pavimento residencial possui uma elevação de 3 metros e agrupa os apartamentos do primeiro andar" ;
+                obo:IAO_0000115 "A building story has an elevation and typically represents a (nearly) horizontal aggregation of vertically delimited spaces."@en ,
+                                "O pavimento de um edifício possui uma elevação e normalmente representa uma agregação (quase) horizontal de espaços delimitados verticalmente"@pt-br ;
+                obo:IAO_0000119 "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuildingStorey" ;
+                rdfs:label "andar da edificação"@pt-br ,
+                           "building storey"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00011
+ifes:IFES_00011 rdf:type owl:Class ;
+                rdfs:subClassOf obo:IAO_0000300 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00010
+                                ] ;
+                obo:IAO_0000115 "Description of the building floor where the element is located"@en ,
+                                "Descrição do andar do prédio onde se encontra o elemento"@pt-br ;
+                obo:IAO_0000119 "https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Description" ;
+                rdfs:label "building storey description"@en ,
+                           "descrição do andar da edificação"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00012
+ifes:IFES_00012 rdf:type owl:Class ;
+                rdfs:subClassOf obo:IAO_0020000 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00010
+                                ] ;
+                obo:IAO_0000115 "Name of the building floor that has an elevation"@en ,
+                                "Nome do pavimento de um edifício que possui uma elevação"@pt-br ;
+                obo:IAO_0000119 "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Name" ;
+                rdfs:label "building storey name"@en ,
+                           "nome do andar da edificação"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00013
+ifes:IFES_00013 rdf:type owl:Class ;
+                rdfs:subClassOf obo:IAO_0000030 ;
+                obo:IAO_0000115 "Conteúdo de informação utilizada para rotular, categorizar ou indexar entidades de acordo com um sistema de classificação ou vocabulário controlado (classificação geral)"@pt-br ,
+                                "Information content used to label, categorize, or index entities according to a classification system or controlled vocabulary (general classification)"@en ;
+                rdfs:label "categorical value specification"@en ,
+                           "especificação de valor categórico"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00015
+ifes:IFES_00015 rdf:type owl:Class ;
+                rdfs:subClassOf obo:IAO_0020000 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00168
+                                ] ;
+                obo:IAO_0000115 "Name of the company in charge of the maintenance task"@en ,
+                                "Nome da empresa encarregada pela tarefa de manutenção"@pt-br ;
+                obo:IAO_0000119 "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Name" ;
+                rdfs:label "maintenance company name"@en ,
+                           "nome da empresa de manutenção"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00016
+ifes:IFES_00016 rdf:type owl:Class ;
+                rdfs:subClassOf obo:BFO_0000145 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000197 ;
+                                  owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00022
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty [ owl:inverseOf obo:IAO_0000136
+                                                 ] ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00017
+                                ] ;
+                obo:IAO_0000115 "Generaliza a conectividade entre elementos. É uma relação de um para um. O conceito de dois elementos estarem física ou logicamente conectados é descrito independentemente dos elementos de conexão. A conectividade pode ser relacionada à representação da forma das entidades conectadas, fornecendo uma geometria de conexão"@pt-br ,
+                                "It generalizes connectivity between elements. It is a one-to-one relationship. The concept of two elements being physically or logically connected is described independently of the connecting elements. Connectivity can be related to the representation of the shape of the connected entities, providing a connection geometry"@en ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcRelConnectsElements.htm" ;
+                rdfs:label "conexão entre elementos"@pt-br ,
+                           "relConnects elements"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00017
+ifes:IFES_00017 rdf:type owl:Class ;
+                rdfs:subClassOf obo:IAO_0020000 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00016
+                                ] ;
+                obo:IAO_0000115 "Name that represents the connection between elements"@en ,
+                                "Nome que representa a conexão entre elementos"@pt-br ;
+                obo:IAO_0000119 "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Name" ;
+                rdfs:label "nome da conexão entre elementos"@pt-br ,
+                           "relConnects elements name"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00018
+ifes:IFES_00018 rdf:type owl:Class ;
+                rdfs:subClassOf obo:BFO_0000019 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000197 ;
+                                  owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00033
+                                ] ;
+                obo:IAO_0000115 "Essential information about the professionals and companies responsible for maintenance"@en ,
+                                "Informações essenciais sobre os profissionais e empresas encarregadas pela manutenção"@pt-br ;
+                obo:IAO_0000119 "Número de telefone do técnico de manutenção do sistema HVAC" ,
+                                "https://en.wikipedia.org/wiki/Contact_list" ;
+                rdfs:label "contact"@en ,
+                           "contato"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00019
+ifes:IFES_00019 rdf:type owl:Class ;
+                rdfs:subClassOf obo:IAO_0000310 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty [ owl:inverseOf obo:BFO_0000101
+                                                 ] ;
+                                  owl:someValuesFrom ifes:IFES_00035
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00003
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00022
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00042
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00045
+                                ] ;
+                obo:IAO_0000115 "Documentos externos relacionados aos elementos que compõem um edifício necessários para as atividades manutenção"@pt-br ,
+                                "External documents related to the elements that make up a building necessary for maintenance activities"@en ;
+                obo:IAO_0000119 "https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcDocumentInformation.htm" ;
+                rdfs:label "documento de manutenção"@pt-br ,
+                           "maintenance document"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00020
+ifes:IFES_00020 rdf:type owl:Class ;
+                rdfs:subClassOf obo:IAO_0020000 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00019
+                                ] ;
+                obo:IAO_0000115 "Name of the document linked to the maintenance process"@en ,
+                                "Nome do documento atrelado processo de manutenção"@pt-br ;
+                obo:IAO_0000119 "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Name" ;
+                rdfs:label "maintenance document name"@en ,
+                           "nome do documento de manutenção"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00022
+ifes:IFES_00022 rdf:type owl:Class ;
+                rdfs:subClassOf obo:BFO_0000030 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000129 ;
+                                  owl:someValuesFrom ifes:IFES_00042
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000171 ;
+                                  owl:someValuesFrom ifes:IFES_00007
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:RO_0000056 ;
+                                  owl:someValuesFrom ifes:IFES_00045
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000196 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00025
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty [ owl:inverseOf obo:IAO_0000136
+                                                 ] ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00023
+                                ] ;
+                obo:IAO_0000112 "A bomba hidráulica é um elemento do tipo mecânico que pertence ao sistema de recalque que recebe manutenção corretiva." ;
+                obo:IAO_0000115 "An element is a generalization of all components that make up an installation and can undergo maintenance."@en ,
+                                "Um elemento é uma generalização de todos os componentes que constituem uma instalação e podem receber manutenção"@pt-br ;
+                obo:IAO_0000119 "https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcElement" ;
+                rdfs:label "element"@en ,
+                           "elemento"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00023
+ifes:IFES_00023 rdf:type owl:Class ;
+                rdfs:subClassOf obo:IAO_0020000 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00022
+                                ] ;
+                obo:IAO_0000115 "Name of the element that constitutes the installation"@en ,
+                                "Nome do elemento que constitui a instalação"@pt-br ;
+                obo:IAO_0000119 "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Name" ;
+                rdfs:label "element name"@en ,
+                           "nome do elemento"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00024
+ifes:IFES_00024 rdf:type owl:Class ;
+                rdfs:subClassOf obo:BFO_0000030 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000210 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00038
+                                ] ;
+                obo:IAO_0000112 "Prédio construído para um determinado fim" ;
+                obo:IAO_0000115 "A facility can be a building, a bridge, a railway, a road, a maritime facility, a tunnel, or any other type of constructed facility"@en ,
+                                "Uma instalação pode ser um edifício, uma ponte, uma ferrovia, uma estrada, uma instalação marítima, um túnel ou qualquer outro tipo de instalação construída"@pt-br ;
+                obo:IAO_0000119 "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcFacility" ;
+                rdfs:label "facility"@en ,
+                           "instalação"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00025
+ifes:IFES_00025 rdf:type owl:Class ;
+                rdfs:subClassOf obo:BFO_0000019 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty ifes:IFES_00180 ;
+                                  owl:someValuesFrom ifes:IFES_00029
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000197 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00022
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty [ owl:inverseOf obo:IAO_0000136
+                                                 ] ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00027
+                                ] ;
+                obo:IAO_0000112 "A sala de aula não poderá ser utilizada por conta de uma vazamento hidráulico." ;
+                obo:IAO_0000115 "Impactos que a edificação gera ao meio ambiente e aos seus ocupantes e representação do estado de estar com defeito"@pt-br ,
+                                "Impacts the building has on the environment and its occupants, and the representation of its defective state"@en ;
+                rdfs:label "impact"@en ,
+                           "impacto"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00026
+ifes:IFES_00026 rdf:type owl:Class ;
+                rdfs:subClassOf obo:IAO_0000300 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00025
+                                ] ;
+                obo:IAO_0000115 "Description of the impact caused by the problem"@en ,
+                                "Descrição do impacto causado pelo problema"@pt-br ;
+                obo:IAO_0000119 "https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Description" ;
+                rdfs:label "descrição do iimpacto"@pt-br ,
+                           "impact description"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00027
+ifes:IFES_00027 rdf:type owl:Class ;
+                rdfs:subClassOf obo:IAO_0020000 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00025
+                                ] ;
+                obo:IAO_0000115 "Name of the generated impact"@en ,
+                                "Nome do impacto gerado"@pt-br ;
+                obo:IAO_0000119 "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Name" ;
+                rdfs:label "impact name"@en ,
+                           "nome do impacto"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00028
+ifes:IFES_00028 rdf:type owl:Class ;
+                rdfs:subClassOf obo:IAO_0000300 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00029
+                                ] ;
+                obo:IAO_0000115 "Descrição do problema"@pt-br ,
+                                "Issue description"@en ;
+                obo:IAO_0000119 "https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Description" ;
+                rdfs:label "descrição do evento do problema"@pt-br ,
+                           "issue event description"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00029
+ifes:IFES_00029 rdf:type owl:Class ;
+                rdfs:subClassOf obo:BFO_0000015 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000063 ;
+                                  owl:someValuesFrom ifes:IFES_00045
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:RO_0000057 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00022
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty [ owl:inverseOf obo:IAO_0000136
+                                                 ] ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00030
+                                ] ;
+                obo:IAO_0000112 "Problema no filtro de ar do ar condicionado split na sala 102." ;
+                obo:IAO_0000115 "Description of problems, defects, or issues identified in elements that make up the building"@en ,
+                                "Descrição dos problemas, defeitos ou questões identificadas em elementos que compõem o edifício"@pt-br ;
+                obo:IAO_0000119 "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcEvent" ;
+                rdfs:label "evento de problema"@pt-br ,
+                           "issue event"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00030
+ifes:IFES_00030 rdf:type owl:Class ;
+                rdfs:subClassOf obo:IAO_0020000 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00029
+                                ] ;
+                obo:IAO_0000115 "Issue event name"@en ,
+                                "Nome do problema"@pt-br ;
+                obo:IAO_0000119 "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Name" ;
+                rdfs:label "issue event name"@en ,
+                           "nome do problema"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00032
+ifes:IFES_00032 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00013 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00029
+                                ] ;
+                obo:IAO_0000115 "Denota o tipo específico do problema que indica o evento com mais detalhes"@pt-br ,
+                                "Denotes the specific type of the problem that indicates the event in greater detail"@en ;
+                rdfs:label "issue event type"@en ,
+                           "tipo de evento de problema"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00033
+ifes:IFES_00033 rdf:type owl:Class ;
+                rdfs:subClassOf obo:BFO_0000030 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000196 ;
+                                  owl:someValuesFrom ifes:IFES_00001
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000196 ;
+                                  owl:someValuesFrom ifes:IFES_00150
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:RO_0002350 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00168
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty [ owl:inverseOf obo:IAO_0000136
+                                                 ] ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00034
+                                ] ;
+                obo:IAO_0000115 "Essa entidade representa um ser humano individual"@pt-br ,
+                                "This entity represents an individual human being"@en ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD1/HTML/schema/ifcactorresource/lexical/ifcperson.htm" ;
+                rdfs:label "person"@en ,
+                           "pessoa"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00034
+ifes:IFES_00034 rdf:type owl:Class ;
+                rdfs:subClassOf obo:IAO_0020000 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00033
+                                ] ;
+                obo:IAO_0000115 "Name of an individual human being involved in the maintenance task"@en ,
+                                "Nome de um ser humano individual envolvido na tarefa de manutenção"@pt ;
+                obo:IAO_0000119 "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Name" ;
+                rdfs:label "nome da pessoa"@pt-br ,
+                           "person name"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00035
+ifes:IFES_00035 rdf:type owl:Class ;
+                rdfs:subClassOf obo:BFO_0000030 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000129 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00171
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000101 ;
+                                  owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00019
+                                ] ;
+                obo:IAO_0000115 "Documentos físicos externos relacionados aos elementos que compõem um edifício necessários para a manutenção"@pt-br ,
+                                "External physical documents related to the elements that make up a building, required for maintenance"@en ;
+                obo:IAO_0000119 "https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcDocumentInformation.htm" ;
+                rdfs:label "documento físico"@pt-br ,
+                           "physical document"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00036
+ifes:IFES_00036 rdf:type owl:Class ;
+                rdfs:subClassOf obo:BFO_0000023 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:RO_0000056 ;
+                                  owl:someValuesFrom ifes:IFES_00045
+                                ] ;
+                obo:IAO_0000115 "An abstract generalization of the various resources employed, it represents the \"use of something\" and does not necessarily correspond to a single item—such as a person or a vehicle—but rather to a set of items with limited availability, such as general labor or a fleet of equipment"@en ,
+                                "Generalização abstrata dos diferentes recursos utilizados, representa o \"uso de algo\" e não corresponde necessariamente a um único item, como uma pessoa ou um veículo, mas sim a um conjunto de itens com disponibilidade limitada, como mão de obra geral ou uma frota de equipamentos"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcResource.htm" ;
+                rdfs:label "recurso"@pt-br ,
+                           "resource"@en ;
+                skos:example "Um recurso é representado principalmente pela mão de obra, materiais, equipamentos e produtos, além de recursos subcontratados e agregações como uma equipe de trabalhadores. Um recurso pode representar tanto um conjunto genérico de recursos (sem atribuição de tarefas) quanto uma alocação de recursos específica para uma tarefa (com uma atribuição de tarefa)" .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00037
+ifes:IFES_00037 rdf:type owl:Class ;
+                rdfs:subClassOf obo:IAO_0020000 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00170
+                                ] ;
+                obo:IAO_0000115 "Name of the tools required to perform the maintenance"@en ,
+                                "Nome das ferramentas necessárias para realizar a manutenção"@pt-br ;
+                obo:IAO_0000119 "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Name" ;
+                rdfs:label "nome da ferramenta"@pt-br ,
+                           "tool name"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00038
+ifes:IFES_00038 rdf:type owl:Class ;
+                rdfs:subClassOf obo:BFO_0000009 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty [ owl:inverseOf obo:BFO_0000210
+                                                 ] ;
+                                  owl:someValuesFrom ifes:IFES_00024
+                                ] ;
+                obo:IAO_0000112 "O terreno é uma área delimitada para a construção de um novo hospital." ;
+                obo:IAO_0000115 "A site is a defined area of ​​intervention—potentially with available water—where the construction project will be carried out. A site may be used for the construction, renovation, or demolition of a building or buildings, or for other construction-related undertakings."@en ,
+                                "Um terreno é uma área de intervenção definida, com possível disponibilidade de água, na qual a construção do projeto será concluída. Um terreno pode ser usado para construir, reformar ou demolir edifício(s), ou para outros empreendimentos relacionados à construção"@pt-br ;
+                obo:IAO_0000119 "https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSite" ;
+                rdfs:label "ifes site"@en ,
+                           "terreno da ifes"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00039
+ifes:IFES_00039 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00169 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty [ owl:inverseOf obo:IAO_0000136
+                                                 ] ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00041
+                                ] ;
+                obo:IAO_0000115 "São peças de reposição e consumíveis necessários para cada um dos ativos gerenciados"@pt-br ,
+                                "These are the spare parts and consumables required for each of the managed assets"@en ;
+                rdfs:label "peça de reposição"@pt-br ,
+                           "spare part"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00040
+ifes:IFES_00040 rdf:type owl:Class ;
+                rdfs:subClassOf obo:IAO_0000300 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00039
+                                ] ;
+                obo:IAO_0000115 "Descrição da peça de reposição"@pt-br ,
+                                "Spare part description"@en ;
+                obo:IAO_0000119 "https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Description" ;
+                rdfs:label "descrição da peça de reposição"@pt-br ,
+                           "spare part description"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00041
+ifes:IFES_00041 rdf:type owl:Class ;
+                rdfs:subClassOf obo:IAO_0020000 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00039
+                                ] ;
+                obo:IAO_0000115 "Name of the spare part"@en ,
+                                "Nome da peça de reposição"@pt-br ;
+                obo:IAO_0000119 "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Name" ;
+                rdfs:label "nome da peça de reposição"@pt-br ,
+                           "spare part name"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00042
+ifes:IFES_00042 rdf:type owl:Class ;
+                rdfs:subClassOf obo:BFO_0000027 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000050 ;
+                                  owl:someValuesFrom ifes:IFES_00003
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000115 ;
+                                  owl:someValuesFrom ifes:IFES_00022
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty [ owl:inverseOf obo:IAO_0000136
+                                                 ] ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00044
+                                ] ;
+                obo:IAO_0000112 "Sistemas relacionados a serviços prediais, como o sistema de tubulação, o sistema de água fria, etc" ;
+                obo:IAO_0000115 "A system is an organized combination of related parts within an AEC product, assembled for a common purpose or function or to provide a service. A system is essentially an aggregation of functionally related products"@en ,
+                                "Um sistema é uma combinação organizada de partes relacionadas dentro de um produto AEC, composta para um propósito ou função comum ou para fornecer um serviço. Um sistema é essencialmente uma agregação de produtos funcionalmente relacionados"@pt-br ;
+                obo:IAO_0000119 "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuiltSystem" ;
+                rdfs:label "sistema"@pt-br ,
+                           "system"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00043
+ifes:IFES_00043 rdf:type owl:Class ;
+                rdfs:subClassOf obo:IAO_0000300 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00042
+                                ] ;
+                obo:IAO_0000115 "Description of the system of which the element is a part"@en ,
+                                "Descrição do sistema em que o elemento faz parte"@pt-br ;
+                obo:IAO_0000119 "https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Description" ;
+                rdfs:label "descrição do sistema"@pt-br ,
+                           "system description"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00044
+ifes:IFES_00044 rdf:type owl:Class ;
+                rdfs:subClassOf obo:IAO_0020000 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00042
+                                ] ;
+                obo:IAO_0000115 "Name of the system of which the element is part"@en ,
+                                "Nome do sistema em que o elemento faz parte"@pt-br ;
+                obo:IAO_0000119 "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Name" ;
+                rdfs:label "nome do sistema"@pt-br ,
+                           "system name"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00045
+ifes:IFES_00045 rdf:type owl:Class ;
+                rdfs:subClassOf obo:BFO_0000015 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000062 ;
+                                  owl:someValuesFrom ifes:IFES_00029
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:RO_0000057 ;
+                                  owl:someValuesFrom ifes:IFES_00036
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:RO_0000057 ;
+                                  owl:someValuesFrom ifes:IFES_00168
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty [ owl:inverseOf obo:IAO_0000136
+                                                 ] ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00047
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty [ owl:inverseOf obo:IAO_0000136
+                                                 ] ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00048
+                                ] ;
+                obo:IAO_0000112 "Troca do filtro de ar do ar condicionado split na sala 102" ;
+                obo:IAO_0000115 "Identifiable unit of work to be performed in a construction project."@en ,
+                                "Unidade de trabalho identificável a ser executada em um projeto de construção"@pt-br ;
+                obo:IAO_0000119 "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTask" ;
+                rdfs:label "tarefa"@pt-br ,
+                           "task"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00046
+ifes:IFES_00046 rdf:type owl:Class ;
+                rdfs:subClassOf obo:IAO_0000300 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00045
+                                ] ;
+                obo:IAO_0000115 "Descrição da tarefa de manutenção"@pt-br ,
+                                "Maintenance task description"@en ;
+                obo:IAO_0000119 "https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Description" ;
+                rdfs:label "descrição da tarefa"@pt-br ,
+                           "task description"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00047
+ifes:IFES_00047 rdf:type owl:Class ;
+                rdfs:subClassOf obo:IAO_0020000 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00045
+                                ] ;
+                obo:IAO_0000115 "Name of the maintenance activity to be performed"@en ,
+                                "Nome da atividade de manutenção a ser realizada"@pt-br ;
+                obo:IAO_0000119 "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Name" ;
+                rdfs:label "nome da tarefa"@pt-br ,
+                           "task name"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00048
+ifes:IFES_00048 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00013 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00045
+                                ] ;
+                obo:IAO_0000115 "Maintenance task status according to local classification standards"@en ,
+                                "Status da tarefa de manutenção de acordo com normas locais de classificação"@pt-br ;
+                obo:IAO_0000119 "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Status" ;
+                rdfs:label "status da tarefa"@pt-br ,
+                           "task status"@en ;
+                skos:example "O status da tareda pode ser classificado com concluído/em obra, atrasado/não atrasado, dentre outras classificações por meio de normas locais" .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00049
+ifes:IFES_00049 rdf:type owl:Class ;
+                rdfs:subClassOf obo:IAO_0000030 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00018
+                                ] ;
+                obo:IAO_0000115 "List of telephone numbers at which it is possible to receive telephone messages"@en ,
+                                "Lista de números de telefone nos quais é possível receber mensagens telefônicas"@pt-br ;
+                obo:IAO_0000119 "https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/TelephoneNumbers" ;
+                rdfs:label "número de telefone"@pt-br ,
+                           "telephone number"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00050
+ifes:IFES_00050 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00022 ;
+                obo:IAO_0000112 "Elementos construídos são: fachada cortina, portas e outros, no caso de edifícios; paredes, colunas, estacas e vigas" ;
+                obo:IAO_0000115 "Compreende todos os elementos que fazem parte essencial da construção de um edifício, ou seja, seu sistema estrutural e de separação de espaços"@pt-br ,
+                                "Comprises all elements that are primarily part of the construction of a built facility, i.e., its structural and space separating system"@en ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcBuiltElement.htm" ;
+                rdfs:label "built element"@en ,
+                           "elemento construído"@pt-br ;
+                rdfs:subClassOf "" .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00051
+ifes:IFES_00051 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00022 ;
+                obo:IAO_0000112 "Ttubos e conexões que participam do sistema de abastecimento de água predial" ;
+                obo:IAO_0000115 "Generalization of all elements that participate in a distribution system"@en ,
+                                "Generalização de todos os elementos que participam de um sistema de distribuição"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcDistributionElement.htm" ;
+                rdfs:label "distribution element"@en ,
+                           "elemento de distribuição"@pt-br ;
+                rdfs:subClassOf "" .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00052
+ifes:IFES_00052 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00050 ;
+                obo:IAO_0000112 "A parede que subdivide os dormitórios" ;
+                obo:IAO_0000115 "Representa uma construção vertical que pode delimitar ou subdividir espaços. As paredes são geralmente elementos planos verticais, ou quase verticais, frequentemente projetados para suportar cargas estruturais"@pt-br ,
+                                "Represents a vertical construction that may bound or subdivide spaces. Wall are usually vertical, or nearly vertical, planar elements, often designed to bear structural loads"@en ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcWall.htm" ;
+                rdfs:label "parede"@pt-br ,
+                           "wall"@en ;
+                rdfs:subClassOf "" .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00053
+ifes:IFES_00053 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00050 ;
+                obo:IAO_0000112 "A janela basculante é um elemento de construção que fornece luz natural e ventilação através de uma abertura vertical" ;
+                obo:IAO_0000115 "Building element that is predominately used to provide natural light and fresh air. It includes vertical opening but also horizontal opening such as skylights or light domes"@en ,
+                                "Elemento de construção usado principalmente para fornecer luz natural e ar fresco. Inclui aberturas verticais, mas também horizontais, como claraboias ou domos de luz"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcWindow.htm" ;
+                rdfs:label "janela"@pt-br ,
+                           "window"@en ;
+                rdfs:subClassOf "" .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00054
+ifes:IFES_00054 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00050 ;
+                obo:IAO_0000112 "A porta de correr é um elemento construído que fornece acesso controlado para pessoas e mercadorias" ;
+                obo:IAO_0000115 "Built element that is predominately used to provide controlled access for people, goods, animals and vehicles"@en ,
+                                "Elemento construído usado principalmente para controlar o acesso de pessoas, mercadorias, animais e veículos"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcDoor.htm" ;
+                rdfs:label "door"@en ,
+                           "porta"@pt-br ;
+                rdfs:subClassOf "" .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00055
+ifes:IFES_00055 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00050 ;
+                obo:IAO_0000112 "A telha cerâmica é uma cobertura da parte superior do edifício que protege a edificação contra as ações da chuva" ;
+                obo:IAO_0000115 "Cobertura da parte superior de um edifício, protegendo-o dos efeitos das intempéries"@pt-br ,
+                                "Covering of the top part of a building, it protects the building against the effects of weather"@en ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcRoof.htm" ;
+                rdfs:label "roof"@en ,
+                           "telhado"@pt-br ;
+                rdfs:subClassOf "" .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00056
+ifes:IFES_00056 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00050 ;
+                obo:IAO_0000112 "Coverings include wall claddings, floorings, suspended ceilings, moldings and skirting boards" ;
+                obo:IAO_0000115 "Element which covers some part of another element and is fully dependent on that other element"@en ,
+                                "Elemento que cobre parte de outro elemento e é totalmente dependente desse outro elemento"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcCovering.htm" ;
+                rdfs:label "covering"@en ,
+                           "revestimento"@pt-br ;
+                rdfs:subClassOf "" .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00057
+ifes:IFES_00057 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00050 ;
+                obo:IAO_0000112 "Elemento estrutural horizontal que resiste aos esforços de flexão da laje" ;
+                obo:IAO_0000115 "Elemento estrutural horizontal, ou quase horizontal, capaz de suportar carga principalmente resistindo à flexão"@pt-br ,
+                                "Typically a horizontal, or nearly horizontal, structural member that is capable of withstanding load primarily by resisting bending"@en ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcBeam.htm" ;
+                rdfs:label "beam"@en ,
+                           "viga"@pt-br ;
+                rdfs:subClassOf "" .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00058
+ifes:IFES_00058 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00050 ;
+                obo:IAO_0000112 "A laje do terceiro andar é um componente da construção que delimita verticalmente o segundo e o terceito andar" ;
+                obo:IAO_0000115 "Component of the construction that may enclose a space vertically"@en ,
+                                "Componente da construção que pode delimitar um espaço verticalmente"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcSlab.htm" ;
+                rdfs:label "laje"@pt-br ,
+                           "slab"@en ;
+                rdfs:subClassOf "" .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00059
+ifes:IFES_00059 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00050 ;
+                obo:IAO_0000112 "Elemento estrutural vertical alinhado à interseção dos eixos A e 2 do projeto" ;
+                obo:IAO_0000115 "Elemento estrutural ou arquitetônico vertical que geralmente se alinha com a interseção de uma malha estrutural"@pt-br ,
+                                "Vertical structural or architectural member which often is aligned with a structural grid intersection"@en ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcColumn.htm" ;
+                rdfs:label "column"@en ,
+                           "pilar"@pt-br ;
+                rdfs:subClassOf "" .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00061
+ifes:IFES_00061 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00050 ;
+                obo:IAO_0000112 "A escada interna é uma passagem vertical que permite aos ocupantes subir degraus do primeiro para o segundo pavimento e inclui um patamar intermediário" ;
+                obo:IAO_0000115 "Passagem vertical que permite aos ocupantes caminhar (subir degraus) de um nível de piso para outro em uma elevação diferente. Pode incluir um patamar como laje intermediária"@pt-br ,
+                                "Passageway allowing occupants to walk (step) from one floor level to another floor level at a different elevation. It may include a landing as an intermediate floor slab"@en ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcStair.htm" ;
+                rdfs:label "escada"@pt-br ,
+                           "stair"@en ;
+                rdfs:subClassOf "" .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00062
+ifes:IFES_00062 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00051 ;
+                obo:IAO_0000115 "Sistema utilizado para distribuição de fluxo"@pt-br ,
+                                "System used for flow distribution"@en ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcFlowSegment.htm" ;
+                rdfs:label "flow segment"@en ,
+                           "segmento de sistema de distribuição"@pt-br ;
+                rdfs:subClassOf "" .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00063
+ifes:IFES_00063 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00051 ;
+                obo:IAO_0000115 "Define a ocorrência de uma junção ou transição em um sistema de distribuição de fluxo, como um cotovelo ou uma conexão em T"@pt-br ,
+                                "Defines the occurrence of a junction or transition in a flow distribution system, such as an elbow or tee"@en ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcFlowFitting.htm" ;
+                rdfs:label "conexão de sistema de distribuição"@pt-br ,
+                           "flow fitting"@en ;
+                rdfs:subClassOf "" .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00064
+ifes:IFES_00064 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00062 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000129 ;
+                                  owl:someValuesFrom ifes:IFES_00130
+                                ] ;
+                obo:IAO_0000112 "Fiação elétrica de cobre" ;
+                obo:IAO_0000115 "Flow segment used to carry electrical power, data, or telecommunications signals"@en ,
+                                "Segmento de fluxo usado para transportar energia elétrica, dados ou sinais de telecomunicações"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcCableSegment.htm" ;
+                rdfs:label "cable segment"@en ,
+                           "cabo"@pt-br ;
+                rdfs:subClassOf "" .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00065
+ifes:IFES_00065 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00062 ;
+                obo:IAO_0000112 "Eletrocalha" ;
+                obo:IAO_0000115 "Flow segment that is specifically used to carry and support cabling"@en ,
+                                "Segmento de fluxo especificamente utilizado para transportar e suportar cabos"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcCableCarrierSegment.htm" ;
+                rdfs:label "cable carrier segment"@en ,
+                           "eletrocalha"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00066
+ifes:IFES_00066 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00062 ;
+                obo:IAO_0000112 "Duto para sistema HVAC" ;
+                obo:IAO_0000115 "Usado para unir duas seções de uma rede elétrica ou uma rede de componentes que transportam o serviço elétrico."@en ,
+                                "Used to typically join two sections of an electrical network or a network of components carrying the electrical service"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcCableSegment.htm" ;
+                rdfs:label "duct segment"@en ,
+                           "duto"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00067
+ifes:IFES_00067 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00062 ;
+                obo:IAO_0000112 "Tubo de pvc ou cobre" ;
+                obo:IAO_0000115 "Usado para unir duas seções de uma rede de tubulação"@pt-br ,
+                                "Used to typically join two sections of a piping network"@en ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcPipeSegment.htm" ;
+                rdfs:label "pipe segment"@en ,
+                           "tubulação"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00068
+ifes:IFES_00068 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00063 ;
+                obo:IAO_0000115 "Acessório instalado em uma junção, transição ou terminação em um sistema de cabos"@pt-br ,
+                                "Fitting that is placed at a junction, transition or termination in a cable system"@en ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcCableFitting.htm" ;
+                rdfs:label "cable fitting"@en ,
+                           "conexão de cabos"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00069
+ifes:IFES_00069 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00063 ;
+                obo:IAO_0000115 "Acessório instalado em junções ou transições de um sistema de porta-cabos"@pt-br ,
+                                "Fitting that is placed at junction or transition in a cable carrier system"@en ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcCableCarrierFitting.htm" ;
+                rdfs:label "cable carrier fitting"@en ,
+                           "conexão de eletrocalha"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00070
+ifes:IFES_00070 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00063 ;
+                obo:IAO_0000115 "Junction or transition in a ducted flow distribution system or used to connect duct segments, resulting in changes in flow characteristics to the fluid such as direction and flow rate"@en ,
+                                "Junção ou transição em um sistema de distribuição de fluxo por dutos, ou é usada para conectar segmentos de dutos, resultando em mudanças nas características do fluxo do fluido, como direção e vazão"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcDuctFitting.htm" ;
+                rdfs:label "conexão de dutos"@pt-br ,
+                           "duct fitting"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00071
+ifes:IFES_00071 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00063 ;
+                obo:IAO_0000115 "Junction or transition in a piping flow distribution system used to connect pipe segments, resulting in changes in flow characteristics to the fluid such as direction or flow rate"@en ,
+                                "Junção ou transição em um sistema de distribuição de fluxo de tubulação usada para conectar segmentos de tubos, resultando em mudanças nas características do fluxo do fluido, como direção ou vazão"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcPipeFitting.htm" ;
+                rdfs:label "conexão de tubulação"@pt-br ,
+                           "pipe fitting"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00072
+ifes:IFES_00072 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00051 ;
+                obo:IAO_0000115 ""@en ,
+                                ""@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcFlowController.htm" ;
+                rdfs:label "controlador de sistema de distribuição"@pt-br ,
+                           "flow controller"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00073
+ifes:IFES_00073 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00072 ;
+                obo:IAO_0000115 "Used in a building services piping distribution system to control or modulate the flow of the fluid"@en ,
+                                "Utilizada em um sistema de distribuição de tubulações prediais para controlar ou modular o fluxo do fluido"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcValve.htm" ;
+                rdfs:label "valve"@en ,
+                           "válvula"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00074
+ifes:IFES_00074 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00072 ;
+                obo:IAO_0000115 "Dispositivo de proteção interrompe um circuito elétrico quando uma corrente elétrica predefinida que o atravessa é excedida"@pt-br ,
+                                "Protective device breaks an electrical circuit when a stated electric current that passes through it is exceeded"@en ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcProtectiveDevice.htm" ;
+                rdfs:label "dispositivo de proteção"@pt-br ,
+                           "protective device"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00075
+ifes:IFES_00075 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00072 ;
+                obo:IAO_0000115 "Controlador de fluxo no qual diversos dispositivos elétricos ou de comunicação são reunidos em um único local para uma finalidade específica"@pt-br ,
+                                "Flow controller in which instances of electrical or communication devices are brought together at a single place for a particular purpose"@en ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcDistributionBoard.htm" ;
+                rdfs:label "distribution board"@en ,
+                           "quadro de distribuição"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00076
+ifes:IFES_00076 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00072 ;
+                obo:IAO_0000115 "Usado em um sistema de distribuição de cabos (circuito elétrico) para controlar ou modular o fluxo de eletricidade"@pt-br ,
+                                "Used in a cable distribution system (electrical circuit) to control or modulate the flow of electricity"@en ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcSwitchingDevice.htm" ;
+                rdfs:label "dispositivo de manobra"@pt-br ,
+                           "switching device"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00077
+ifes:IFES_00077 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00072 ;
+                obo:IAO_0000115 "Faz parte de um sistema de distribuição de dutos de HVAC e é usada para controlar ou modular a quantidade de ar fornecida aos dutos subsequentes"@pt-br ,
+                                "Typically participates in an HVAC duct distribution system and is used to control or modulate the amount of air delivered to its downstream ductwork"@en ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcAirTerminalBox.htm" ;
+                rdfs:label "air terminal box"@en ,
+                           "regulador de fluxo de ar"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00078
+ifes:IFES_00078 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00051 ;
+                obo:IAO_0000112 "Um tanque de armazenamento de fluído" ;
+                obo:IAO_0000115 "Device that participates in a distribution system and is used for temporary storage"@en ,
+                                "Dispositivo que participa de um sistema de distribuição e é usado para armazenamento temporário"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcFlowStorageDevice.htm" ;
+                rdfs:label "armazenamento de sistema de distribuição"@pt-br ,
+                           "flow storage"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00079
+ifes:IFES_00079 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00078 ;
+                obo:IAO_0000115 "Recipiente ou contêiner no qual um fluido ou gás é armazenado para uso posterior"@pt-br ,
+                                "Vessel or container in which a fluid or gas is stored for later use"@en ;
+                obo:IAO_0000119 "A caixa d'água utilizada com reservatório de abastecimento" ,
+                                "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcTank.htm" ;
+                rdfs:label "reservatório"@pt-br ,
+                           "tank"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00080
+ifes:IFES_00080 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00078 ;
+                obo:IAO_0000112 "O banco de baterias é um dispositivo de armazenamento de fluxo elétrico no qual a energia elétrica é acumulada e de onde pode ser liberada progressivamente" ;
+                obo:IAO_0000115 "Dispositivo de armazenamento de fluxo elétrico é um dispositivo no qual a energia elétrica é armazenada e do qual a energia pode ser liberada progressivamente"@pt-br ,
+                                "Electric flow storage device is a device in which electrical energy is stored and from which energy may be progressively released"@en ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcElectricFlowStorageDevice.htm" ;
+                rdfs:label "dispositivo de armazenamento elétrico"@pt-br ,
+                           "electric storage device"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00081
+ifes:IFES_00081 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00051 ;
+                obo:IAO_0000115 "Acts as the terminal point or the starting point of a distribution system"@en ,
+                                "Atua como terminal ou início de um sistema de distribuição"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcFlowTerminal.htm" ;
+                rdfs:label "flow terminal"@en ,
+                           "terminal de sistema de distribuição"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00082
+ifes:IFES_00082 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00081 ;
+                obo:IAO_0000112 "Difusor de teto é um terminal de ar que realiza a transferência de fluxo de climatização entre os dutos e as salas de escritório" ;
+                obo:IAO_0000115 "Ponto de origem ou de término para a transferência de ar entre um ou mais sistemas de distribuição e um ou mais ambientes"@pt-br ,
+                                "terminating or origination point for the transfer of air between distribution system(s) and one or more spaces. It can also be used for the transfer of air between adjacent spaces"@en ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcAirTerminal.htm" ;
+                rdfs:label "air terminal"@en ,
+                           "terminal de ar"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00083
+ifes:IFES_00083 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00081 ;
+                obo:IAO_0000112 "Torneira de jardim" ;
+                obo:IAO_0000115 "Terminating or origination point for the transfer of liquid between distribution system(s). this is the point where the liquid distribution system interacts with the external environment"@en ,
+                                "onto de origem ou de término para a transferência de líquidos entre sistemas de distribuição. É o ponto onde o sistema de distribuição de líquidos interage com o ambiente externo"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcLiquidTerminal.htm" ;
+                rdfs:label "liquid terminal"@en ,
+                           "terminal hidráulico"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00084
+ifes:IFES_00084 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00081 ;
+                obo:IAO_0000112 "O vaso sanitário é um terminal sanitário" ;
+                obo:IAO_0000115 "Aparelho ou terminal fixo, geralmente abastecido com água e usado para beber, limpar ou descartar águas residuais, ou um equipamento usado diretamente com tal aparelho ou terminal"@pt-br ,
+                                "Fixed appliance or terminal usually supplied with water and used for drinking, cleaning or foul water disposal or that is an item of equipment directly used with such an appliance or terminal"@en ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcSanitaryTerminal.htm" ;
+                rdfs:label "sanitary terminal"@en ,
+                           "terminal sanitário"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00085
+ifes:IFES_00085 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00081 ;
+                obo:IAO_0000112 "Caixa de inspeção de esgoto que coleta os efluentes da rede sanitária domiciliar" ;
+                obo:IAO_0000115 "Terminal de resíduos tem como objetivo coletar ou interceptar resíduos de um ou mais terminais sanitários ou outros equipamentos geradores de resíduos líquidos e descarregá-los em um único sistema de esgoto/drenagem"@pt-br ,
+                                "Waste terminal has the purpose of collecting or intercepting waste from one or more sanitary terminals or other fluid waste generating equipment and discharging it into a single waste/drainage system."@en ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcWasteTerminal.htm" ;
+                rdfs:label "terminal de descarte"@pt-br ,
+                           "waste terminal"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00086
+ifes:IFES_00086 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00051 ;
+                obo:IAO_0000115 "Device used to perform energy conversion or heat transfer and typically participates in a flow distribution system"@en ,
+                                "Dispositivo utilizado para realizar conversão de energia ou transferência de calor e que tipicamente participa de um sistema de distribuição de fluxo"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcEnergyConversionDevice.htm" ;
+                rdfs:label "dispositivo de conversão de energia"@pt-br ,
+                           "energy conversion device"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00087
+ifes:IFES_00087 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00081 ;
+                obo:IAO_0000112 "Luminária da sala 101" ;
+                obo:IAO_0000115 "Container that is designed for the purpose of housing one or more lamps and optionally devices that control, restrict or vary their emission"@en ,
+                                "Recipiente projetado para abrigar uma ou mais lâmpadas e, opcionalmente, dispositivos que controlam, restringem ou variam sua emissão"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcLightFixture.htm" ;
+                rdfs:label "light fixture"@en ,
+                           "luminária"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00088
+ifes:IFES_00088 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00081 ;
+                obo:IAO_0000112 "Lâmpada fluorescente da sala 101" ;
+                obo:IAO_0000115 "Artificial light source such as a light bulb or tube"@en ,
+                                "Fonte de luz artificial, como uma lâmpada incandescente ou fluorescente"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcLamp.htm" ;
+                rdfs:label "lamp"@en ,
+                           "lâmpada"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00089
+ifes:IFES_00089 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00081 ;
+                obo:IAO_0000112 "Projetor instalado na sala de aula" ;
+                obo:IAO_0000115 "Device that displays, captures, transmits, or receives audio or video"@en ,
+                                "Dispositivo que exibe, captura, transmite ou recebe áudio ou vídeo"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcAudioVisualAppliance.htm" ;
+                rdfs:label "aparelho audiovisual"@pt-br ,
+                           "audio visual appliance"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00090
+ifes:IFES_00090 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00081 ;
+                obo:IAO_0000112 "Tomada de alimentação elétrica de 220V" ;
+                obo:IAO_0000115 "Fixed in place or may be able to be moved from one space to another. Electric appliances require an electrical supply that may be supplied either by an electrical circuit or provided from a local battery source"@en ,
+                                "Fixos ou podem ser movidos de um cômodo para outro. Eles requerem uma fonte de alimentação elétrica, que pode ser fornecida por um circuito elétrico ou por uma bateria"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcElectricAppliance.htm" ;
+                rdfs:label "electrical outlet"@en ,
+                           "tomada"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00091
+ifes:IFES_00091 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00086 ;
+                obo:IAO_0000115 "Air-to-air heat recovery device employs a counter-flow heat exchanger between inbound and outbound air flow"@en ,
+                                "Dispositivo de recuperação de calor ar-ar que utiliza um trocador de calor de contracorrente entre o fluxo de ar de entrada e o de saída"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcAirToAirHeatRecovery.htm" ;
+                rdfs:label "air heat recovery"@en ,
+                           "dispositivo de conversão de energia"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00092
+ifes:IFES_00092 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00081 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000050 ;
+                                  owl:someValuesFrom ifes:IFES_00102
+                                ] ;
+                obo:IAO_0000115 "Device composed of fibrous or porous materials which removes particulates such as smoke, dust, pollen, mold, viruses, and bacteria from the air"@en ,
+                                "Dispositivo composto de materiais fibrosos ou porosos que remove partículas como fumaça , poeira , pólen , mofo , vírus e bactérias do ar"@pt-br ;
+                obo:IAO_0000119 "Filtro de ar condicionado split" ,
+                                "https://en.wikipedia.org/wiki/Air_filter" ;
+                rdfs:label "air filter"@en ,
+                           "filtro de ar"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00093
+ifes:IFES_00093 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00086 ;
+                obo:IAO_0000115 "Closed, pressure-rated vessel in which water or other fluid is heated using an energy source such as natural gas, heating oil, or electricity"@en ,
+                                "Recipiente fechado, com pressão nominal, no qual a água ou outro fluido é aquecido utilizando uma fonte de energia como gás natural, óleo combustível ou eletricidade"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcBoiler.htm" ;
+                rdfs:label "boiler"@en ,
+                           "boiler"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00094
+ifes:IFES_00094 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00086 ;
+                obo:IAO_0000115 "Device that converts fuel into heat through combustion. It includes gas, oil, and wood burners"@en ,
+                                "Dispositivo que converte combustível em calor por meio da combustão. Inclui queimadores a gás, a óleo e a lenha"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcBurner.htm" ;
+                rdfs:label "burner"@en ,
+                           "queimador"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00095
+ifes:IFES_00095 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00086 ;
+                obo:IAO_0000115 "Device used to remove heat from a liquid via a vapor-compression or absorption refrigeration cycle to cool a fluid, typically water or a mixture of water and glycol"@en ,
+                                "Dispositivo usado para remover o calor de um líquido por meio de um ciclo de refrigeração por compressão de vapor ou absorção, resfriando um fluido, geralmente água ou uma mistura de água e glicol"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcChiller.htm" ;
+                rdfs:label "chiller"@en ,
+                           "chiller"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00096
+ifes:IFES_00096 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00086 ;
+                obo:IAO_0000115 "Device used to provide heat transfer between non-mixing media"@en ,
+                                "Dispositivo usado para promover a transferência de calor entre meios que não se misturam"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcCoil.htm" ;
+                rdfs:label "coil"@en ,
+                           "serpentina"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00097
+ifes:IFES_00097 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00086 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000050 ;
+                                  owl:someValuesFrom ifes:IFES_00182
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000051 ;
+                                  owl:someValuesFrom ifes:IFES_00100
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000051 ;
+                                  owl:someValuesFrom ifes:IFES_00103
+                                ] ;
+                obo:IAO_0000115 "Device that is used to dissipate heat, typically by condensing a substance such as a refrigerant from its gaseous to its liquid state"@en ,
+                                "Dispositivo usado para dissipar calor, geralmente condensando uma substância, como um refrigerante, do estado gasoso para o estado líquido"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcCondenser.htm" ;
+                rdfs:label "condensador"@pt-br ,
+                           "condenser"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00098
+ifes:IFES_00098 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00086 ;
+                obo:IAO_0000115 "Device typically used to cool air by circulating a fluid such as chilled water through exposed finned tubes above a space"@en ,
+                                "Dispositivo normalmente usado para resfriar o ar através da circulação de um fluido, como água gelada, por tubos aletados expostos acima de um ambiente"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcCooledBeam.htm" ;
+                rdfs:label "cooled beam"@en ,
+                           "viga fria"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00099
+ifes:IFES_00099 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00086 ;
+                obo:IAO_0000115 "Device which rejects heat to ambient air by circulating a fluid such as water through it to reduce its temperature by partial evaporation"@en ,
+                                "Dispositivo que rejeita calor para o ar ambiente através da circulação de um fluido, como água, que reduz sua temperatura por evaporação parcial"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcCoolingTower.htm" ;
+                rdfs:label "cooling tower"@en ,
+                           "torre de resfriamento"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00100
+ifes:IFES_00100 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00185 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000050 ;
+                                  owl:someValuesFrom ifes:IFES_00097
+                                ] ;
+                obo:IAO_0000112 "O compressor hermético é um dispositivo que comprime um fluido refrigerante para circulação forçada no circuito de refrigeração" ;
+                obo:IAO_0000115 "Device that compresses a fluid typically used in a refrigeration circuit"@en ,
+                                "Dispositivo que comprime um fluido, normalmente usado em um circuito de refrigeração"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcCompressor.htm" ;
+                rdfs:label "compressor"@en ,
+                           "compressor"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00101
+ifes:IFES_00101 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00086 ;
+                obo:IAO_0000115 "Device that cools air by saturating it with water vapor"@en ,
+                                "Dispositivo que resfria o ar saturando-o com vapor de água"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcEvaporativeCooler.htm" ;
+                rdfs:label "evaporative cooler"@en ,
+                           "resfriador"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00102
+ifes:IFES_00102 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00086 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000050 ;
+                                  owl:someValuesFrom ifes:IFES_00182
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000051 ;
+                                  owl:someValuesFrom ifes:IFES_00092
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000051 ;
+                                  owl:someValuesFrom ifes:IFES_00103
+                                ] ;
+                obo:IAO_0000115 "Device in which a liquid refrigerent is vaporized and absorbs heat from the surrounding fluid"@en ,
+                                "Dispositivo no qual um fluido refrigerante líquido é vaporizado e absorve calor do fluido circundante"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcEvaporator.htm" ;
+                rdfs:label "evaporador"@pt-br ,
+                           "evaporator"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00103
+ifes:IFES_00103 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00185 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000050 ;
+                                  owl:someValuesFrom [ rdf:type owl:Class ;
+                                                       owl:unionOf ( ifes:IFES_00097
+                                                                     ifes:IFES_00102
+                                                                   )
+                                                     ]
+                                ] ;
+                obo:IAO_0000112 "O ventilador centrífugo do sistema HVAC é um dispositivo que realiza trabalho mecânico no ar e induz o fluxo de ar no sistema de distribuição de climatização" ;
+                obo:IAO_0000115 "Device which imparts mechanical work on a gas. A typical usage of a fan is to induce airflow in a building services air distribution system"@en ,
+                                "Dispositivo que realiza trabalho mecânico em um gás. Um uso típico de um ventilador é induzir o fluxo de ar em um sistema de distribuição de ar predial"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcFan.htm" ;
+                rdfs:label "fan"@en ,
+                           "ventilador"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00104
+ifes:IFES_00104 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00086 ;
+                obo:IAO_0000115 "Device used to provide heat transfer between non-mixing media such as plate and shell and tube heat exchangers"@en ,
+                                "Dispositivo usado para promover a transferência de calor entre meios que não se misturam, como trocadores de calor de placas e de casco e tubos"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcHeatExchanger.htm" ;
+                rdfs:label "heat exchanger"@en ,
+                           "trocador de calor"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00105
+ifes:IFES_00105 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00086 ;
+                obo:IAO_0000115 "Aparelho que adiciona umidade ao ar."@pt-br ,
+                                "Device that adds moisture into the air"@en ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcHumidifier.htm" ;
+                rdfs:label "humidifier"@en ,
+                           "umidificador"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00106
+ifes:IFES_00106 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00086 ;
+                obo:IAO_0000115 "Device consisting of tubes and bundles of tubes used for heat transfer and contained typically within other energy conversion devices, such as a chiller or coil"@en ,
+                                "Dispositivo constituído por tubos e feixes de tubos utilizados para transferência de calor e normalmente contidos dentro de outros dispositivos de conversão de energia, como um resfriador ou uma serpentina"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcTubeBundle.htm" ;
+                rdfs:label "feixe de tubos"@pt-br ,
+                           "tube bundle"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00107
+ifes:IFES_00107 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00086 ;
+                obo:IAO_0000115 "Dispositivo mecânico que converte energia elétrica em energia mecânica"@pt-br ,
+                                "Engine that is a machine for converting electrical energy into mechanical energy"@en ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcElectricMotor.htm" ;
+                rdfs:label "electric motor"@en ,
+                           "motor elétrico"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00108
+ifes:IFES_00108 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00086 ;
+                obo:IAO_0000115 "Fornece os meios para conectar um motor, que atua como dispositivo de acionamento, ao dispositivo acionado"@pt-br ,
+                                "Provides the means for connecting a motor as the driving device to the driven device"@en ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcMotorConnection.htm" ;
+                rdfs:label "conexão de motor"@pt-br ,
+                           "motor connection"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00109
+ifes:IFES_00109 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00086 ;
+                obo:IAO_0000115 "Engine that is a machine for converting mechanical energy into electrical energy"@en ,
+                                "Uma máquina, que converte energia mecânica em energia elétrica"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcElectricGenerator.htm" ;
+                rdfs:label "electric generator"@en ,
+                           "gerador elétrico"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00110
+ifes:IFES_00110 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00086 ;
+                obo:IAO_0000115 "Dispositivo estacionário indutivo que transfere energia elétrica de um circuito para outro"@pt-br ,
+                                "Inductive stationary device that transfers electrical energy from one circuit to another"@en ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcTransformer.htm" ;
+                rdfs:label "transformador"@pt-br ,
+                           "transformer"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00111
+ifes:IFES_00111 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00086 ;
+                obo:IAO_0000115 "Converte a radiação solar em outras formas de energia, como corrente elétrica ou energia térmica"@pt-br ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcSolarDevice.htm" ;
+                obo:IAO_0000424 "Converts solar radiation into other energy such as electric current or thermal energy"@en ;
+                rdfs:label "dispositivo solar"@pt-br ,
+                           "solar device"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00118
+ifes:IFES_00118 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00035 ;
+                obo:IAO_0000115 "Documento padronizado emitido por fabricantes que detalha as características específicas, as métricas de desempenho e as instruções de aplicação de um produto"@pt-br ,
+                                "Standardized document issued by manufacturers that details a product’s specific characteristics, performance metrics, and application instructions"@en ;
+                rdfs:label "ficha técnica"@pt-br ,
+                           "technical datasheet"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00119
+ifes:IFES_00119 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00035 ;
+                obo:IAO_0000115 "Commercial document that includes an itemized list of goods or services furnished by a seller to a buyer relating to a sale transaction, that usually specifies the price and terms of sale, quantities, and agreed-upon prices and terms of sale for products or services the seller had provided the buyer"@en ,
+                                "Documento comercial que inclui uma relação detalhada de bens ou serviços fornecidos por um vendedor a um comprador no âmbito de uma transação de venda, especificando geralmente o preço e as condições de venda, as quantidades, bem como os preços e as condições acordados para os produtos ou serviços fornecidos pelo vendedor ao comprador"@pt-br ;
+                obo:IAO_0000119 "https://en.wikipedia.org/wiki/Invoice" ;
+                rdfs:label "invoice"@en ,
+                           "nota fiscal"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00120
+ifes:IFES_00120 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00035 ;
+                obo:IAO_0000115 "Registro técnico da obra como foi efetivamente executada, com todas as alterações em relação ao projeto original"@en ,
+                                "Technical record of the work as actually executed, including all deviations from the original design"@pt-br ;
+                obo:IAO_0000119 "https://sienge.com.br/blog/as-built/" ;
+                rdfs:label "as-built"@en ,
+                           "como construído"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00121
+ifes:IFES_00121 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00035 ;
+                obo:IAO_0000115 "Document that verifies newly installed systems (like HVAC, plumbing, or electrical) operate according to design specifications"@en ,
+                                "Documento abrangente que verifica se sistemas recém-instalados (como HVAC, hidráulica ou elétrica) operam em conformidade com as especificações de projeto"@pt-br ;
+                rdfs:label "commissioning report"@en ,
+                           "relatório de comissionamento"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00122
+ifes:IFES_00122 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00035 ;
+                obo:IAO_0000115 "Used to assist users in utilizing a specific product, service, or application"@en ,
+                                "Utilizado para auxiliar os usuários na utilização de um determinado produto, serviço ou aplicativo"@pt-br ;
+                obo:IAO_0000119 "https://en.wikipedia.org/wiki/User_guide" ;
+                rdfs:label "installation manual"@en ,
+                           "manual de instalação"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00124
+ifes:IFES_00124 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00035 ;
+                obo:IAO_0000115 "Documentation by which an organisation provides guidance for members and employees to perform their functions correctly and reasonably efficiently"@en ,
+                                "Documentação pela qual uma organização fornece orientações aos membros e funcionários para que desempenhem suas funções de forma correta e razoavelmente eficiente"@pt-br ;
+                obo:IAO_0000119 "https://en.wikipedia.org/wiki/Operations_manual" ;
+                rdfs:label "manual de operação"@pt-br ,
+                           "operation manual"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00125
+ifes:IFES_00125 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00035 ;
+                obo:IAO_0000115 "An essential technical document that compiles procedures, standardized instructions, and safety guidelines for the maintenance of equipment, facilities, or systems"@en ,
+                                "Documento técnico essencial que reúne procedimentos, instruções padronizadas e diretrizes de segurança para conservar equipamentos, instalações ou sistemas"@pt-br ;
+                rdfs:label "maintenance manual"@en ,
+                           "manual de manutenção"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00126
+ifes:IFES_00126 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00035 ;
+                obo:IAO_0000115 "Geralmente é uma tarefa ou um trabalho para um cliente , que pode ser agendado ou atribuído a alguém. Essa ordem pode ser solicitada pelo cliente ou criada internamente pela organização. Ordens de serviço também podem ser criadas como acompanhamento de inspeções ou auditorias. Uma ordem de serviço pode ser para produtos ou serviços"@pt-br ,
+                                "Usually a task or a job for a customer, that can be scheduled or assigned to someone. Such an order may be from a customer request or created internally within the organization. Work orders may also be created as follow ups to inspections or audits. A work order may be for products or services"@en ;
+                obo:IAO_0000119 "https://en.wikipedia.org/wiki/Work_order" ;
+                rdfs:label "ordem de serviço"@pt-br ,
+                           "work order"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00127
+ifes:IFES_00127 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00035 ;
+                obo:IAO_0000115 "Documento formal que registra sistematicamente constatações, observações e recomendações sobre um ativo físico, propriedade ou processo específico"@pt-br ,
+                                "Formal document that systematically records findings, observations, and recommendations about a specific physical asset, property, or process"@en ;
+                rdfs:label "inspection report"@en ,
+                           "relatório de inspeção"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00128
+ifes:IFES_00128 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00035 ;
+                obo:IAO_0000115 "An official document used to track and record maintenance activities"@en ,
+                                "Um documento oficial utilizado para acompanhar e registrar atividades de manutenção"@pt-br ;
+                rdfs:label "maintenance report"@en ,
+                           "relatório de manutenção"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00129
+ifes:IFES_00129 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00042 ;
+                obo:IAO_0000112 "O sistema de climatização central é uma instalação de ar condicionado projetada para fornecer conforto térmico e controlar contaminantes por meio de refrigeração e filtragem" ;
+                obo:IAO_0000115 "Heating, ventilation, and air conditioning systems capable of regulating temperature, humidity, and indoor air quality, designed to provide thermal comfort and control airborne contaminants through heating, cooling, ventilation, filtration, and humidity control"@en ,
+                                "Sistemas de aquecimento , ventilação e ar condicionado com a capacidade de regular a temperatura , a umidade e a qualidade do ar interno sendo projetados para proporcionar conforto térmico e controlar contaminantes presentes no ar por meio de aquecimento, resfriamento, ventilação, filtragem e controle de umidade"@pt-br ;
+                obo:IAO_0000119 "https://en.wikipedia.org/wiki/Heating,_ventilation,_and_air_conditioning" ;
+                rdfs:label "HVAC system"@en ,
+                           "sistema AVAC"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00130
+ifes:IFES_00130 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00129 ;
+                obo:IAO_0000115 "A system for removing heat from an enclosed space to achieve a more comfortable indoor temperature and, in some cases, control indoor humidity."@en ,
+                                "Sistema de remoção de calor de um espaço fechado para atingir uma temperatura interna mais confortável e, em alguns casos, controlar a umidade do ar interno"@pt-br ;
+                obo:IAO_0000119 "Conjunto de condicionadores de ar tipo split que compõem um sistema HVAC" ,
+                                "https://en.wikipedia.org/wiki/Air_conditioning#Mini-split_and_multi-split_systems" ;
+                rdfs:label "sistema split"@pt-br ,
+                           "split system"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00150
+ifes:IFES_00150 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00036 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000197 ;
+                                  owl:someValuesFrom ifes:IFES_00033
+                                ] ;
+                obo:IAO_0000112 "O técnico de sistema HVAC é um recurso humano" ;
+                obo:IAO_0000115 "Conjunto de pessoas que compõem a força de trabalho de uma organização , setor empresarial , indústria ou economia"@pt-br ,
+                                "The group of people who make up the workforce of an organization, business sector, industry, or economy"@en ;
+                obo:IAO_0000119 "https://en.wikipedia.org/wiki/Human_resources" ;
+                rdfs:label "human resource"@en ,
+                           "rercurso humano"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00152
+ifes:IFES_00152 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00036 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000197 ;
+                                  owl:someValuesFrom ifes:IFES_00170
+                                ] ;
+                obo:IAO_0000112 "Uma bomba de vácuo e um multímetro são utilizado para instalação de um ar condicionado split" ;
+                obo:IAO_0000115 "Instrument used to perform a specific action or task"@en ,
+                                "Instrumento utilizado para realizar uma ação ou tarefa específica"@pt-br ;
+                rdfs:label "recurso de ferramenta"@pt-br ,
+                           "tool resource"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00153
+ifes:IFES_00153 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00170 ;
+                obo:IAO_0000115 "Tipo de dispositivo de bombeamento que extrai partículas de gás de um volume selado para deixar para trás um vácuo parcial"@pt-br ,
+                                "Type of pump device that draws gas particles from a sealed volume in order to leave behind a partial vacuum"@en ;
+                obo:IAO_0000119 "https://en.wikipedia.org/wiki/Vacuum_pump" ;
+                rdfs:label "bomba de vácuo"@pt-br ,
+                           "vacuum pump"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00155
+ifes:IFES_00155 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00170 ;
+                obo:IAO_0000115 "Ferramenta utilizada por técnicos de HVAC e refrigeração para localizar vazamentos em sistemas de ar-condicionado e refrigeração."@pt-br ,
+                                "Tool used by HVAC and refrigeration technicians to pinpoint leaks in air conditioning and refrigeration systems"@en ;
+                rdfs:label "detector de vazamento de fluido refrigerante*"@pt-br ,
+                           "refrigerant leak detector"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00156
+ifes:IFES_00156 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00170 ;
+                obo:IAO_0000115 "Ferramenta utilizada por  técnicos de HVAC e refrigeração medirem a pressão, realizarem vácuo e recarregarem sistemas de ar condicionado"@pt-br ,
+                                "Tool used by HVAC and refrigeration technicians to measure pressure, pull a vacuum, and recharge air conditioning systems"@en ;
+                rdfs:label "conjunto de manômetros manifold"@pt-br ,
+                           "manifold gauge set"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00157
+ifes:IFES_00157 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00170 ;
+                obo:IAO_0000115 "Instrumento de medição que pode medir múltiplas propriedades elétricas"@pt-br ,
+                                "Measuring instrument that can measure multiple electrical properties"@en ;
+                obo:IAO_0000119 "https://en.wikipedia.org/wiki/Multimeter" ;
+                rdfs:label "multimeter"@en ,
+                           "multimetro"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00158
+ifes:IFES_00158 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00036 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000197 ;
+                                  owl:someValuesFrom [ rdf:type owl:Class ;
+                                                       owl:unionOf ( ifes:IFES_00039
+                                                                     ifes:IFES_00169
+                                                                   )
+                                                     ]
+                                ] ;
+                obo:IAO_0000112 "Um filtro de ar é utilizado na substituição de outro avariado" ;
+                obo:IAO_0000115 "Ativo tangível ou substância física utilizada para produzir bens, prestar serviços ou concluir projetos"@pt-br ,
+                                "Tangible asset or physical substance used to produce goods, provide services, or complete projects"@en ;
+                rdfs:label "material resource"@en ,
+                           "rercurso material"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00163
+ifes:IFES_00163 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00036 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000197 ;
+                                  owl:someValuesFrom ifes:IFES_00171
+                                ] ;
+                obo:IAO_0000112 "O manual de instruções é utilizado na isntalação de um ar condicionado" ;
+                obo:IAO_0000115 "Any system, infrastructure, or material that provides data, knowledge, or content to users"@en ,
+                                "Qualquer sistema, infraestrutura ou material que forneça dados, conhecimento ou conteúdo aos usuários"@pt-br ;
+                rdfs:label "information resource"@en ,
+                           "recurso informacional"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00168
+ifes:IFES_00168 rdf:type owl:Class ;
+                rdfs:subClassOf obo:BFO_0000030 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:RO_0000056 ;
+                                  owl:someValuesFrom ifes:IFES_00045
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:RO_0002351 ;
+                                  owl:someValuesFrom ifes:IFES_00033
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty [ owl:inverseOf obo:IAO_0000136
+                                                 ] ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00015
+                                ] ;
+                obo:IAO_0000115 "Entidade jurídica que representa uma associação de pessoas jurídicas com um objetivo comum, como gerar lucro ou beneficiar a sociedade"@pt-br ,
+                                "Representing an association of legal persons with a shared objective, such as generating profit or benefiting society"@en ;
+                obo:IAO_0000119 "Empresa que presta serviço de troca de filtros de ar em ar condiconado split na universidade" ,
+                                "https://en.wikipedia.org/wiki/Company" ;
+                rdfs:label "empresa de manutenção"@pt-br ,
+                           "maintenance company" .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00169
+ifes:IFES_00169 rdf:type owl:Class ;
+                rdfs:subClassOf obo:BFO_0000030 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000196 ;
+                                  owl:someValuesFrom ifes:IFES_00158
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty [ owl:inverseOf obo:IAO_0000136
+                                                 ] ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00174
+                                ] ;
+                obo:IAO_0000115 "Material de reposição utilizado durante uma atividade de manutenção"@en ,
+                                "Replacement material used during a maintenance activity"@pt-br ;
+                rdfs:label "item material"@pt-br ,
+                           "material item" .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00170
+ifes:IFES_00170 rdf:type owl:Class ;
+                rdfs:subClassOf obo:BFO_0000030 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000196 ;
+                                  owl:someValuesFrom ifes:IFES_00152
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty [ owl:inverseOf obo:IAO_0000136
+                                                 ] ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00037
+                                ] ;
+                obo:IAO_0000115 ""@en ,
+                                ""@pt-br ;
+                rdfs:label "ferramenta"@pt-br ,
+                           "tool" .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00171
+ifes:IFES_00171 rdf:type owl:Class ;
+                rdfs:subClassOf obo:BFO_0000027 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000115 ;
+                                  owl:someValuesFrom ifes:IFES_00035
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000196 ;
+                                  owl:someValuesFrom ifes:IFES_00163
+                                ] ;
+                obo:IAO_0000112 "Pasta contendo os registros de manutenção, ordem de serviço, garantias, etc" ;
+                obo:IAO_0000115 "A file containing an accumulation of records or historical materials regarding maintenance, in any medium, or the physical facility where they are housed"@en ,
+                                "Um arquivo contendo acumulação de registos ou materiais históricos sobre manutenção, em qualquer meio, ou a instalação física onde se encontram"@pt-br ;
+                rdfs:label "coleção de documentos de manutenção"@pt-br ,
+                           "maintenance document collection"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00172
+ifes:IFES_00172 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00171 ;
+                obo:IAO_0000112 "Pasta contendo os registros de manutenção de um ar condicionado do tipo split, ordem de serviço, garantias, etc" ;
+                obo:IAO_0000115 "A file containing an accumulation of records or historical materials regarding the maintenance of a split-system air conditioner—in any medium—or the physical facility where they are located"@en ,
+                                "Um arquivo contendo acumulação de registos ou materiais históricos sobre manutenção de um ar condicionado split, em qualquer meio, ou a instalação física onde se encontram"@pt-br ;
+                obo:IAO_0000119 "https://en.wikipedia.org/wiki/Archive" ;
+                rdfs:label "coleção de documentos de manutenção do split"@pt-br ,
+                           "split maintenance document collection"@en .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00173
+ifes:IFES_00173 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00039 ;
+                obo:IAO_0000115 "São peças de reposição e consumíveis necessários para cada um dos splits gerenciados"@pt-br ,
+                                "These are the spare parts and consumables required for each of the managed split systems"@en ;
+                rdfs:label "peça de reposição do split"@pt-br ,
+                           "split spare part" .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00174
+ifes:IFES_00174 rdf:type owl:Class ;
+                rdfs:subClassOf obo:IAO_0020000 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:IAO_0000136 ;
+                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass ifes:IFES_00169
+                                ] ;
+                obo:IAO_0000115 "Name of the material to be used in the maintenance task"@en ,
+                                "Nome do material a ser utilizado na tarefa de manutenção"@pt-br ;
+                obo:IAO_0000119 "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Name" ;
+                rdfs:label "material item name" ,
+                           "nome do item material"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00181
+ifes:IFES_00181 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00086 ;
+                obo:IAO_0000112 "Podem ser  unidades de tratamento de ar, unidades de ar condicionado de telhado pré-fabricadas, bombas de calor e sistemas split" ;
+                obo:IAO_0000115 "Normalmente combinam vários componentes em um único produto"@pt-br ,
+                                "Typically combine a number of components into a single product"@en ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcUnitaryEquipment.htm" ;
+                rdfs:label "equipamento unitário"@pt-br ,
+                           "unitary equipment" .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00182
+ifes:IFES_00182 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00181 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000051 ;
+                                  owl:someValuesFrom ifes:IFES_00097
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000051 ;
+                                  owl:someValuesFrom ifes:IFES_00102
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000129 ;
+                                  owl:someValuesFrom ifes:IFES_00130
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000171 ;
+                                  owl:someValuesFrom ifes:IFES_00007
+                                ] ;
+                obo:IAO_0000115 "A split is an air conditioning system or heating system that has both indoor and outdoor units that are connected with copper tubing"@en ,
+                                "Um sistema split é um sistema de ar-condicionado ou de aquecimento que possui unidades interna e externa conectadas por tubulações de cobre"@pt-br ;
+                obo:IAO_0000119 "https://en.wikipedia.org/wiki/Air_conditioning#Mini-split_and_multi-split_systems" ;
+                rdfs:label "ar condicionado split"@pt-br ,
+                           "split air conditioner" .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00183
+ifes:IFES_00183 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00067 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000129 ;
+                                  owl:someValuesFrom ifes:IFES_00130
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000171 ;
+                                  owl:someValuesFrom ifes:IFES_00007
+                                ] ;
+                obo:IAO_0000115 ""@en ,
+                                ""@pt-br ;
+                rdfs:label "liquid pipe"@en ,
+                           "tubulação hidráulica"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00184
+ifes:IFES_00184 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00067 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000129 ;
+                                  owl:someValuesFrom ifes:IFES_00130
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000171 ;
+                                  owl:someValuesFrom ifes:IFES_00007
+                                ] ;
+                obo:IAO_0000115 ""@en ,
+                                ""@pt-br ;
+                rdfs:label "refrigerant pipe"@en ,
+                           "tubulação de refrigeração"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/IFES_00185
+ifes:IFES_00185 rdf:type owl:Class ;
+                rdfs:subClassOf ifes:IFES_00051 ;
+                obo:IAO_0000115 "Aparelho usado para distribuir, circular ou transportar fluidos, incluindo líquidos e gases (como uma bomba ou ventilador), e normalmente participa de um sistema de distribuição de fluxo"@pt-br ,
+                                "Apparatus used to distribute, circulate or perform conveyance of fluids, including liquids and gases (such as a pump or fan), and typically participates in a flow distribution system"@en ;
+                obo:IAO_0000119 "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcFlowMovingDevice.htm" ;
+                rdfs:label "dispositivo de movimentação de fluxo"@pt-br ,
+                           "flow moving device"@en .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.semanticweb.org/2026/5/ifes/INSTANCE_0001
+ifes:INSTANCE_0001 rdf:type owl:NamedIndividual ,
+                            ifes:IFES_00003 ;
+                   rdfs:label "Edifício Central"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/INSTANCE_0002
+ifes:INSTANCE_0002 rdf:type owl:NamedIndividual ,
+                            ifes:IFES_00010 ;
+                   obo:BFO_0000050 ifes:INSTANCE_0001 ;
+                   rdfs:label "1º andar"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/INSTANCE_0003
+ifes:INSTANCE_0003 rdf:type owl:NamedIndividual ,
+                            ifes:IFES_00007 ;
+                   obo:BFO_0000050 ifes:INSTANCE_0002 ;
+                   rdfs:label "Sala 102"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/INSTANCE_0004
+ifes:INSTANCE_0004 rdf:type owl:NamedIndividual ,
+                            ifes:IFES_00182 ;
+                   obo:BFO_0000129 ifes:INSTANCE_0017 ;
+                   obo:BFO_0000171 ifes:INSTANCE_0003 ;
+                   rdfs:label "Ar Condicionado Split Sala 102"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/INSTANCE_0005
+ifes:INSTANCE_0005 rdf:type owl:NamedIndividual ,
+                            ifes:IFES_00092 ;
+                   obo:BFO_0000050 ifes:INSTANCE_0004 ;
+                   rdfs:label "Filtro de ar do split"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/INSTANCE_0006
+ifes:INSTANCE_0006 rdf:type owl:NamedIndividual ,
+                            ifes:IFES_00029 ;
+                   obo:RO_0000057 ifes:INSTANCE_0004 ;
+                   obo:IAO_0000115 "Filtro de ar obstruído por poeira, reduzindo o fluxo de ar e a eficiência de refrigeração."@pt-br ;
+                   rdfs:label "Filtro de ar sujo"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/INSTANCE_0007
+ifes:INSTANCE_0007 rdf:type owl:NamedIndividual ,
+                            ifes:IFES_00025 ;
+                   ifes:IFES_00180 ifes:INSTANCE_0006 ;
+                   obo:IAO_0000115 "A sala não atinge a temperatura de conforto, aumentando o consumo de energia e o desconforto dos ocupantes."@pt-br ;
+                   rdfs:label "Baixa eficiência de refrigeração"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/INSTANCE_0008
+ifes:INSTANCE_0008 rdf:type owl:NamedIndividual ,
+                            ifes:IFES_00045 ;
+                   obo:BFO_0000062 ifes:INSTANCE_0006 ;
+                   obo:RO_0000057 ifes:INSTANCE_0010 ,
+                                  ifes:INSTANCE_0011 ,
+                                  ifes:INSTANCE_0013 ,
+                                  ifes:INSTANCE_0014 ;
+                   obo:IAO_0000115 "Substituir o filtro de ar obstruído por um novo, restaurando o fluxo de ar e a eficiência do sistema."@pt-br ;
+                   rdfs:label "Trocar filtro de ar"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/INSTANCE_0009
+ifes:INSTANCE_0009 rdf:type owl:NamedIndividual ,
+                            ifes:IFES_00033 ;
+                   rdfs:label "Nome Técnico A"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/INSTANCE_0010
+ifes:INSTANCE_0010 rdf:type owl:NamedIndividual ,
+                            ifes:IFES_00150 ;
+                   obo:BFO_0000197 ifes:INSTANCE_0009 ;
+                   rdfs:label "Técnico A"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/INSTANCE_0011
+ifes:INSTANCE_0011 rdf:type owl:NamedIndividual ,
+                            ifes:IFES_00168 ;
+                   rdfs:label "Empresa de Climatização A"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/INSTANCE_0012
+ifes:INSTANCE_0012 rdf:type owl:NamedIndividual ,
+                            ifes:IFES_00170 ;
+                   rdfs:label "Ferramenta A"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/INSTANCE_0013
+ifes:INSTANCE_0013 rdf:type owl:NamedIndividual ,
+                            ifes:IFES_00152 ;
+                   obo:BFO_0000197 ifes:INSTANCE_0012 ;
+                   rdfs:label "Recurso - Ferramenta A"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/INSTANCE_0014
+ifes:INSTANCE_0014 rdf:type owl:NamedIndividual ,
+                            ifes:IFES_00169 ;
+                   obo:IAO_0000115 "Filtro de ar novo, modelo compatível com o split da sala 102."@pt-br ;
+                   rdfs:label "Filtro de ar novo"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/INSTANCE_0015
+ifes:INSTANCE_0015 rdf:type owl:NamedIndividual ,
+                            ifes:IFES_00019 ;
+                   obo:IAO_0000136 ifes:INSTANCE_0008 ;
+                   obo:IAO_0000115 "Ordem de serviço para a troca do filtro de ar do split da sala 102."@pt-br ;
+                   rdfs:label "Ordem de Serviço 2026-001"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/INSTANCE_0016
+ifes:INSTANCE_0016 rdf:type owl:NamedIndividual ,
+                            ifes:IFES_00048 ;
+                   obo:IAO_0000136 ifes:INSTANCE_0008 ;
+                   rdfs:label "Concluída"@pt-br ;
+                   skos:example "Manutenção executada com sucesso no dia 01/06/2026." .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/INSTANCE_0017
+ifes:INSTANCE_0017 rdf:type owl:NamedIndividual ,
+                            ifes:IFES_00130 ;
+                   obo:IAO_0000115 "Sistema de refrigeração composto pela unidade evaporadora interna e condensadora externa, interligadas por tubulação de cobre."@pt-br ;
+                   rdfs:label "Sistema Split da Sala 102"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/INSTANCE_0018
+ifes:INSTANCE_0018 rdf:type owl:NamedIndividual ,
+                            ifes:IFES_00002 ;
+                   obo:BFO_0000197 ifes:INSTANCE_0004 ;
+                   rdfs:label "Condição de avaliação do split"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/INSTANCE_0019
+ifes:INSTANCE_0019 rdf:type owl:NamedIndividual ,
+                            ifes:IFES_00158 ;
+                   obo:BFO_0000197 ifes:INSTANCE_0004 ;
+                   rdfs:label "Recurso material - filtro de ar"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/INSTANCE_0020
+ifes:INSTANCE_0020 rdf:type owl:NamedIndividual ,
+                            ifes:IFES_00163 ;
+                   obo:BFO_0000197 ifes:INSTANCE_0004 ;
+                   rdfs:label "Recurso informacional - ordem de serviço"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/INSTANCE_0021
+ifes:INSTANCE_0021 rdf:type owl:NamedIndividual ,
+                            ifes:IFES_00018 ;
+                   obo:BFO_0000197 ifes:INSTANCE_0004 ;
+                   rdfs:label "Contato da ordem de serviço"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/INSTANCE_0022
+ifes:INSTANCE_0022 rdf:type owl:NamedIndividual ,
+                            ifes:IFES_00168 ;
+                   obo:RO_0002351 ifes:INSTANCE_0009 ;
+                   rdfs:label "Empresa de manutenção com membro Técnico A"@pt-br .
+
+
+###  http://www.semanticweb.org/2026/5/ifes/INSTANCE_0023
+ifes:INSTANCE_0023 rdf:type owl:NamedIndividual ,
+                            ifes:IFES_00049 ;
+                   obo:IAO_0000136 ifes:INSTANCE_0021 ;
+                   rdfs:label "Número de telefone do contato"@pt-br .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
